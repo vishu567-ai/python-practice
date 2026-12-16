@@ -1,3 +1,4 @@
+expenses = []
 while True:
     print()
     print("1. Add expense")
@@ -8,14 +9,24 @@ while True:
     choice = input ("Choose an option: ")
 
     if choice == "1":
-        print("Add expense: coming soon")
+        category = input("Category: ")
+        amount = float(input("Amount: "))
+        expense = {"category": category, "amount": amount}
+        expenses.append(expense)
+        print("Expense added!")
     elif choice == "2":
-        print("List expense: coming soon")
+        if len(expenses) == 0:
+            print("No expenses yet.")
+        else:
+            for e in expenses:
+                print(e["category"], e["amount"])
     elif choice == "3":
-        print("Show total: coming soon")
+         total = 0
+         for e in expenses:
+            total = total + e["amount"]
+         print("Total spent:", total)
     elif choice == "4":
-        print ("Goodbye!")
-    break
- 
-else:
-    print("Invalid choice, try again.")
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice, try again.")
